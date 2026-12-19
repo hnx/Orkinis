@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Orkinis</title>
+<meta name="claude:search" content="Website for Orkinis, a workforce, robotics and AI services organization. Minimal black page with a centered Orkinis header and a menu linking to About, Updates, Workers, Account, Privacy &amp; Policy and Cookies pages. Only the About page has content so far. The footer lists Orkinis accounts on X and YouTube, a contact table and a copyright line.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap">
+<style>
+:root{
+  --bg:#000;
+  --fg:#f4f4f4;
+  --soft:#c9c9c9;
+  --muted:#8a8a8a;
+  --line:#1e1e1e;
+  --line-strong:#3b3b3b;
+  --surface:#080808;
+  --font:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  color-scheme:dark;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+html{scroll-padding-top:env(safe-area-inset-top,0px);-webkit-text-size-adjust:100%;}
+*,*::before,*::after{box-sizing:inherit;}
+body{
+  margin:0;
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  background:var(--bg);
+  color:var(--fg);
+  font-family:var(--font);
+  font-size:16px;
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  -webkit-user-select:none;user-select:none;-webkit-touch-callout:none;
+}
+header{
+  text-align:center;
+  padding:48px 20px 0;
+}
+.brand{
+  margin:0;
+  font-size:2rem;
+  font-weight:300;
+  letter-spacing:.32em;
+  text-indent:.32em;
+  line-height:1;
+}
+nav{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:0 6px;
+  margin:28px auto 0;
+  max-width:760px;
+  border-bottom:1px solid var(--line);
+}
+nav a{
+  position:relative;
+  color:var(--muted);
+  text-decoration:none;
+  font-size:.875rem;
+  font-weight:400;
+  letter-spacing:.01em;
+  padding:12px 14px;
+  transition:color .15s ease;
+}
+nav a::after{
+  content:"";
+  position:absolute;
+  left:14px;right:14px;bottom:-1px;
+  height:1px;
+  background:var(--fg);
+  transform:scaleX(0);
+  transition:transform .2s ease;
+}
+nav a:hover,nav a:focus-visible{color:var(--fg);outline:none;}
+nav a[aria-current="page"]{color:var(--fg);}
+nav a[aria-current="page"]::after{transform:scaleX(1);}
+nav a:focus-visible{outline:1px solid var(--line-strong);outline-offset:-4px;border-radius:4px;}
+main{
+  flex:1;
+  width:100%;
+  max-width:640px;
+  margin:0 auto;
+  padding:40px 20px 64px;
+}
+#back{
+  display:none;
+  align-items:center;
+  gap:8px;
+  margin:0 0 32px;
+  background:none;
+  color:var(--muted);
+  border:1px solid var(--line);
+  border-radius:999px;
+  padding:7px 16px 7px 12px;
+  font-family:var(--font);
+  font-size:.8125rem;
+  cursor:pointer;
+  transition:color .15s ease,border-color .15s ease;
+}
+#back.visible{display:inline-flex;}
+#back svg{width:14px;height:14px;}
+#back:hover,#back:focus-visible{color:var(--fg);border-color:var(--line-strong);outline:none;}
+.page{display:none;}
+.page.active{display:block;}
+.page h2{
+  margin:0 0 20px;
+  font-size:1.5rem;
+  font-weight:500;
+  letter-spacing:-.01em;
+  line-height:1.2;
+}
+.page p{margin:0 0 16px;color:var(--soft);line-height:1.75;max-width:62ch;}
+.owner{
+  margin-top:32px !important;
+  padding-top:20px;
+  border-top:1px solid var(--line);
+  color:var(--muted) !important;
+  font-size:.9375rem;
+}
+.owner a{color:var(--fg);text-decoration:underline;text-decoration-color:var(--line-strong);text-underline-offset:4px;transition:text-decoration-color .15s ease;}
+.owner a:hover{text-decoration-color:var(--fg);}
+footer{
+  width:100%;
+  max-width:640px;
+  margin:0 auto;
+  padding:0 20px 48px;
+}
+.foot-rule{border:0;border-top:1px solid var(--line);margin:0 0 8px;}
+footer h3{
+  margin:28px 0 12px;
+  font-size:.9375rem;
+  font-weight:500;
+  letter-spacing:.01em;
+}
+.tbl{border:1px solid var(--line);border-radius:10px;overflow:hidden;}
+.tbl table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:.875rem;}
+.tbl th,.tbl td{text-align:left;padding:12px 16px;overflow-wrap:anywhere;vertical-align:top;}
+.tbl th{background:var(--surface);color:var(--muted);font-weight:500;font-size:.8125rem;border-bottom:1px solid var(--line);}
+.tbl td{color:var(--soft);}
+.tbl tbody tr+tr td{border-top:1px solid var(--line);}
+.tbl th+th,.tbl td+td{border-left:1px solid var(--line);}
+.tbl td a{color:var(--fg);text-decoration:none;border-bottom:1px solid var(--line-strong);transition:border-color .15s ease;}
+.tbl td a:hover{border-bottom-color:var(--fg);}
+footer td.sel,footer td.sel a{-webkit-user-select:text;user-select:text;-webkit-touch-callout:default;}
+.copy{margin:40px 0 0;text-align:center;color:var(--muted);font-size:.8125rem;}
+@media (max-width:480px){
+  header{padding-top:36px;}
+  .brand{font-size:1.6rem;}
+  nav a{padding:10px 10px;font-size:.8125rem;}
+  nav a::after{left:10px;right:10px;}
+  .tbl th,.tbl td{padding:11px 12px;}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none !important;}}
+main,footer{max-width:960px;}
+.grid{display:grid;grid-template-columns:1fr;gap:12px;}
+.tile{border:1px solid var(--line);border-radius:12px;padding:22px;min-width:0;}
+.tile.wide{grid-column:1/-1;}
+.tile h2{margin-bottom:14px;}
+.tile p:last-child{margin-bottom:0;}
+.tile h3{margin-top:0;}
+.owner{margin-top:0 !important;padding-top:0;border-top:0;}
+@media (min-width:720px){.grid.two{grid-template-columns:1fr 1fr;}.tile{padding:26px;}}
+nav{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;max-width:960px;padding:0 20px;border-bottom:0;}
+nav a{display:flex;align-items:center;justify-content:center;min-height:44px;padding:10px 8px;text-align:center;border:1px solid var(--line);border-radius:10px;font-size:.875rem;transition:color .15s ease,border-color .15s ease;}
+nav a::after{display:none;}
+nav a:hover,nav a:focus-visible{color:var(--fg);border-color:var(--line-strong);}
+nav a[aria-current="page"]{color:var(--fg);border-color:var(--fg);}
+@media (min-width:480px){nav{grid-template-columns:repeat(3,1fr);}}
+@media (min-width:720px){nav{grid-template-columns:repeat(6,1fr);}}
+nav{display:flex;flex-wrap:nowrap;justify-content:center;gap:4px;padding:0 12px;}
+nav a{flex:1 1 auto;min-width:0;min-height:34px;padding:6px 4px;font-size:.6875rem;line-height:1.2;border-radius:8px;}
+@media (min-width:720px){nav{gap:6px;}nav a{flex:0 1 auto;min-height:38px;padding:8px 16px;font-size:.8125rem;border-radius:9px;}}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;max-width:420px;padding:0 20px;}
+nav a{flex:none;min-height:36px;padding:7px 8px;font-size:.8125rem;line-height:1.2;border-radius:8px;}
+@media (min-width:720px){nav{grid-template-columns:repeat(3,1fr);gap:6px;}nav a{flex:none;min-height:36px;padding:7px 8px;font-size:.8125rem;border-radius:8px;}}
+header{padding-left:0;padding-right:0;}
+nav{display:grid;grid-template-columns:repeat(3,1fr);gap:0;width:100%;max-width:none;margin:28px 0 0;padding:0;border-top:1px solid var(--line);}
+nav a{border:0;border-right:1px solid var(--line);border-bottom:1px solid var(--line);border-radius:0;min-height:46px;padding:10px 8px;font-size:.8125rem;}
+nav a:nth-child(3n){border-right:0;}
+nav a:hover,nav a:focus-visible,nav a[aria-current="page"]{border-color:var(--line);}
+nav a:hover,nav a:focus-visible{background:var(--surface);}
+nav a[aria-current="page"]{background:var(--surface);}
+nav a::after{display:block;left:0;right:0;bottom:-1px;}
+nav a:focus-visible{outline-offset:-3px;border-radius:0;}
+footer{max-width:none;padding:0 0 48px;}
+.foot-rule{display:none;}
+footer .grid.two{gap:0;border-top:1px solid var(--line);}
+footer .tile{border:0;border-radius:0;padding:28px 0 0;text-align:center;}
+footer .tile+.tile{border-top:1px solid var(--line);}
+footer h3{text-align:center;margin:0 0 16px;}
+.tbl{border:0;border-radius:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.tbl th,.tbl td{text-align:center;}
+.tbl thead th:first-child,.tbl tbody td:first-child{border-left:0;}
+@media (min-width:720px){footer .tile+.tile{border-top:0;border-left:1px solid var(--line);}}
+</style>
+</head>
+<body>
+<header>
+  <h1 class="brand">Orkinis</h1>
+  <nav aria-label="Main">
+    <a href="#About" data-page="About">About</a>
+    <a href="#Updates" data-page="Updates">Updates</a>
+    <a href="#Workers" data-page="Workers">Workers</a>
+    <a href="#Account" data-page="Account">Account</a>
+    <a href="#Privacy-Policy" data-page="Privacy-Policy">Privacy &amp; Policy</a>
+    <a href="#Cookies" data-page="Cookies">Cookies</a>
+  </nav>
+</header>
+
+<main>
+  <button id="back" type="button"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3 5 8l5 5"/></svg>Back</button>
+  <section class="page" id="About">
+    <div class="grid two">
+    <div class="tile wide">
+    <h2>Orkinis</h2>
+    <p>Orkinis is a professional workforce, robotics and artificial intelligence services organization that provides human professionals, robotic capabilities and AI-powered services for a wide range of lawful tasks, operations and services.</p>
+    <p>Its services include professional workforce provision, robotic deployment, AI-assisted operations and shared workforce availability for eligible organizations.</p>
+    </div>
+    <div class="tile wide">
+    <p class="owner">Owned by: <a href="https://hnx.github.io/Boolnis" target="_blank" rel="noopener noreferrer">Boolnis</a></p>
+    </div></div>
+  </section>
+  <section class="page" id="Updates"></section>
+  <section class="page" id="Workers"></section>
+  <section class="page" id="Account"></section>
+  <section class="page" id="Privacy-Policy"></section>
+  <section class="page" id="Cookies"></section>
+</main>
+
+<footer>
+  <hr class="foot-rule">
+  <div class="grid two">
+  <div class="tile">
+  <h3>Connect</h3>
+  <div class="tbl">
+    <table>
+      <thead><tr><th scope="col">Platform</th><th scope="col">Account</th></tr></thead>
+      <tbody>
+        <tr><td>x.com</td><td class="sel"><a class="acct" href="https://x.com/Orkinis" target="_blank" rel="noopener noreferrer">x.com/Orkinis</a></td></tr>
+        <tr><td>YouTube.com</td><td class="sel"><a class="acct" href="https://youtube.com/@Orkinis" target="_blank" rel="noopener noreferrer">youtube.com/@Orkinis</a></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  </div>
+  <div class="tile">
+  <h3>Contact</h3>
+  <div class="tbl">
+    <table>
+      <thead><tr><th scope="col">Purpose</th><th scope="col">ID</th></tr></thead>
+      <tbody>
+        <tr><td>General &amp; Business Inquiries</td><td class="sel"></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  </div></div>
+  <p class="copy">Orkinis © 2026-2027. All rights reserved.</p>
+</footer>
+
+<script>
+(function(){
+  var pages=document.querySelectorAll('.page');
+  var links=document.querySelectorAll('nav a');
+  var back=document.getElementById('back');
+  var navigated=false;
+  function show(){
+    var name=location.hash.replace('#','');
+    pages.forEach(function(p){p.classList.toggle('active',p.id===name);});
+    links.forEach(function(a){
+      if(a.dataset.page===name){a.setAttribute('aria-current','page');}
+      else{a.removeAttribute('aria-current');}
+    });
+    document.title=name?'Orkinis – '+name.replace('-',' & '):'Orkinis';
+    back.classList.toggle('visible',!!name);
+  }
+  window.addEventListener('hashchange',function(){navigated=true;show();});
+  back.addEventListener('click',function(){
+    if(navigated){history.back();}else{location.hash='';}
+  });
+  show();
+})();
+</script>
+</body>
+</html>
